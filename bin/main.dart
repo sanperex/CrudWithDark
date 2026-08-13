@@ -15,7 +15,7 @@ void main() {
         agregarProducto(productos);
         break;
       case '2':
-        print('\n[Listar productos] Próximamente...\n');
+        listarProductos(productos);
         break;
       case '3':
         print('\n[Actualizar producto] Próximamente...\n');
