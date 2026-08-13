@@ -39,3 +39,38 @@ void listarProductos(List<Map<String, dynamic>> productos) {
   }
   print('');
 }
+
+/// Pide el número de un producto y permite actualizar nombre, precio y/o
+/// cantidad. Si el usuario deja un campo en blanco, se conserva el valor
+/// anterior.
+void actualizarProducto(List<Map<String, dynamic>> productos) {
+  print('\n--- Actualizar producto ---');
+  listarProductos(productos);
+
+  final indice = leerIndiceProducto(
+    'Número del producto a actualizar: ',
+    productos.length,
+  );
+  if (indice == null) return;
+
+  final producto = productos[indice];
+
+  final nombre = leerTexto(
+    'Nuevo nombre (Enter para conservar "${producto['nombre']}"): ',
+    permitirVacio: true,
+  );
+  final precio = leerPrecio(
+    'Nuevo precio (Enter para conservar ${producto['precio']}): ',
+    permitirVacio: true,
+  );
+  final cantidad = leerCantidad(
+    'Nueva cantidad (Enter para conservar ${producto['cantidad']}): ',
+    permitirVacio: true,
+  );
+
+  if (nombre.isNotEmpty) producto['nombre'] = nombre;
+  if (precio != null) producto['precio'] = precio;
+  if (cantidad != null) producto['cantidad'] = cantidad;
+
+  print('Producto actualizado correctamente.\n');
+}

@@ -18,7 +18,7 @@ void main() {
         listarProductos(productos);
         break;
       case '3':
-        print('\n[Actualizar producto] Próximamente...\n');
+        actualizarProducto(productos);
         break;
       case '4':
         print('\n[Eliminar producto] Próximamente...\n');
