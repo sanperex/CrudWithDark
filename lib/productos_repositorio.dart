@@ -74,3 +74,29 @@ void actualizarProducto(List<Map<String, dynamic>> productos) {
 
   print('Producto actualizado correctamente.\n');
 }
+
+/// Pide el número de un producto, confirma la acción y lo elimina de
+/// [productos].
+void eliminarProducto(List<Map<String, dynamic>> productos) {
+  print('\n--- Eliminar producto ---');
+  listarProductos(productos);
+
+  final indice = leerIndiceProducto(
+    'Número del producto a eliminar: ',
+    productos.length,
+  );
+  if (indice == null) return;
+
+  final producto = productos[indice];
+  final confirmar = leerConfirmacion(
+    '¿Eliminar "${producto['nombre']}"? (s/n): ',
+  );
+
+  if (!confirmar) {
+    print('Eliminación cancelada.\n');
+    return;
+  }
+
+  productos.removeAt(indice);
+  print('Producto eliminado correctamente.\n');
+}

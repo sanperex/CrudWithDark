@@ -21,7 +21,7 @@ void main() {
         actualizarProducto(productos);
         break;
       case '4':
-        print('\n[Eliminar producto] Próximamente...\n');
+        eliminarProducto(productos);
         break;
       case '5':
         print('\nHasta luego.');
