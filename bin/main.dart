@@ -1,6 +1,9 @@
 import 'dart:io';
 
+import 'package:crud_productos/productos_repositorio.dart';
+
 void main() {
+  final productos = <Map<String, dynamic>>[];
   var continuar = true;
 
   while (continuar) {
@@ -9,7 +12,7 @@ void main() {
 
     switch (opcion) {
       case '1':
-        print('\n[Agregar producto] Próximamente...\n');
+        agregarProducto(productos);
         break;
       case '2':
         print('\n[Listar productos] Próximamente...\n');
