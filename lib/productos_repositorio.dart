@@ -18,3 +18,24 @@ void agregarProducto(List<Map<String, dynamic>> productos) {
 
   print('Producto "$nombre" agregado correctamente.\n');
 }
+
+/// Muestra todos los productos con su número de índice, nombre, precio
+/// y cantidad disponible.
+void listarProductos(List<Map<String, dynamic>> productos) {
+  print('\n--- Listado de productos ---');
+
+  if (productos.isEmpty) {
+    print('No hay productos registrados.\n');
+    return;
+  }
+
+  for (var i = 0; i < productos.length; i++) {
+    final producto = productos[i];
+    print(
+      '${i + 1}. ${producto['nombre']} | '
+      'Precio: \$${producto['precio']} | '
+      'Cantidad: ${producto['cantidad']}',
+    );
+  }
+  print('');
+}
