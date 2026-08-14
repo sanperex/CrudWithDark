@@ -1,5 +1,31 @@
 import 'entrada_utils.dart';
 
+/// Formatea un precio con separador de miles ('.') y coma decimal,
+/// omitiendo los decimales cuando son ,00. Ej: 25000.0 -> "25.000",
+/// 1234.5 -> "1.234,50".
+String formatearPrecio(num precio) {
+  final esEntero = precio == precio.roundToDouble();
+  final parteEntera = precio.truncate().abs().toString();
+
+  final buffer = StringBuffer();
+  for (var i = 0; i < parteEntera.length; i++) {
+    if (i > 0 && (parteEntera.length - i) % 3 == 0) buffer.write('.');
+    buffer.write(parteEntera[i]);
+  }
+
+  final signo = precio < 0 ? '-' : '';
+  if (esEntero) {
+    return '$signo$buffer';
+  }
+
+  final decimales = precio
+      .abs()
+      .toStringAsFixed(2)
+      .split('.')
+      .last;
+  return '$signo$buffer,$decimales';
+}
+
 /// Pide los datos de un producto nuevo y lo agrega a [productos].
 /// Cada producto se representa como un mapa con las claves
 /// 'nombre', 'precio' y 'cantidad'.
@@ -33,7 +59,7 @@ void listarProductos(List<Map<String, dynamic>> productos) {
     final producto = productos[i];
     print(
       '${i + 1}. ${producto['nombre']} | '
-      'Precio: \$${producto['precio']} | '
+      'Precio: \$${formatearPrecio(producto['precio'] as num)} | '
       'Cantidad: ${producto['cantidad']}',
     );
   }
